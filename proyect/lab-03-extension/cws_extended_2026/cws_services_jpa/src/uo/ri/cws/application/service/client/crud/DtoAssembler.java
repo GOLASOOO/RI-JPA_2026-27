@@ -44,4 +44,13 @@ public class DtoAssembler {
 		dto.email = email.email();
 		return dto;
 	}
+
+	public static List<ClientDto> toClientDtoList(List<Client> clients) {
+		List<ClientDto> clientDtos = new ArrayList<>();
+		for (Client client : clients) {
+			clientDtos.add(DtoAssembler.toDto(client));
+		}
+		
+		return clientDtos;
+	}
 }

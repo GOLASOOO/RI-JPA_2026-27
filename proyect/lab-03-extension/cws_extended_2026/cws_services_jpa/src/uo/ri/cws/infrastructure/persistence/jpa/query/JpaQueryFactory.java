@@ -1,10 +1,14 @@
 package uo.ri.cws.infrastructure.persistence.jpa.query;
 
+import uo.ri.cws.application.query.ClientJpaQueries;
 import uo.ri.cws.application.query.ClientQueries;
 import uo.ri.cws.application.query.InvoiceQueries;
+import uo.ri.cws.application.query.MechanicJpaQueries;
 import uo.ri.cws.application.query.MechanicQueries;
+import uo.ri.cws.application.query.PaymentMeanJpaQueries;
 import uo.ri.cws.application.query.PaymentMeanQueries;
 import uo.ri.cws.application.query.QueryFactory;
+import uo.ri.cws.application.query.VoucherJpaQueries;
 import uo.ri.cws.application.query.VoucherQueries;
 
 public class JpaQueryFactory implements QueryFactory {
@@ -24,7 +28,7 @@ public class JpaQueryFactory implements QueryFactory {
 		return new PaymentMeanJpaQueries();
 	}
 
-	@Override
+	
 	public VoucherQueries forVoucher() {
 		return new VoucherJpaQueries();
 	}

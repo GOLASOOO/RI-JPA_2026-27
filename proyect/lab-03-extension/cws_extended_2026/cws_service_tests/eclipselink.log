@@ -1,0 +1,6 @@
+[EL Info]: 2026.12.08 18:58:59.580--ServerSession(1641464759)--EclipseLink, version: Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9
+[EL Fine]: sql: 2026.12.08 18:58:59.584--ServerSession(1641464759)--Connection(1349841152)--SELECT ID, CREATEDAT, DATE, ENTITYSTATE, NUMBER, STATE, UPDATEDAT, USEDFORVOUCHER, VERSION, subtotal, total, vatAmount, vatRate FROM TINVOICES WHERE (ID = ?)
+	bind => [5422bd44-f7d0-4105-9648-7fa991758470]
+[EL Warning]: 2026.12.08 18:58:59.584--UnitOfWork(872882948)--Exception [EclipseLink-3002] (Eclipse Persistence Services - 5.0.0.v202603230926-bc4f4eb36eb1dcce223533d87890ba458628a2f9): org.eclipse.persistence.exceptions.ConversionException
+Exception Description: The object [ISSUED], of class [class java.lang.String], from mapping [org.eclipse.persistence.mappings.DirectToFieldMapping[state-->TINVOICES.STATE]] with descriptor [RelationalDescriptor(uo.ri.cws.domain.Invoice --> [DatabaseTable(TINVOICES)])], could not be converted to [class java.lang.Integer].
+Internal Exception: java.lang.NumberFormatException: For input string: "ISSUED"
