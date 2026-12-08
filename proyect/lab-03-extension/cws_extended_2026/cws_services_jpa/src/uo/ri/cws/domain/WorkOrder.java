@@ -11,6 +11,8 @@ import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -39,6 +41,7 @@ public class WorkOrder extends BaseEntity {
 	private String description;
 	@AttributeOverride(name = "amount", column = @Column(name = "TOTAL_AMOUNT", precision = 19, scale = 2))
 	private Money amount = Money.ZERO; // cents
+	@Enumerated(EnumType.STRING)
 	private WorkOrderState state = WorkOrderState.OPEN;
 	private boolean usedForVoucher;
 

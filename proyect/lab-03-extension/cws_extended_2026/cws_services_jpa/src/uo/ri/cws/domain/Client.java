@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
@@ -36,9 +37,9 @@ public class Client extends BaseEntity {
 	
 	// Accidental attributes
 	@OneToMany(mappedBy="client") private Set<Vehicle> vehicles = new HashSet<>();
-	@OneToMany(mappedBy="client") private Set<PaymentMean> paymentMeans = new HashSet<>();
-	@OneToMany(mappedBy="recommender") private Set<Recommendation> recommendations = new HashSet<>();
-	@OneToOne(mappedBy="recommended") private Recommendation recommendation;
+	@OneToMany(mappedBy="client", cascade = CascadeType.REMOVE, orphanRemoval = true) private Set<PaymentMean> paymentMeans = new HashSet<>();
+	@OneToMany(mappedBy="recommender", cascade = CascadeType.REMOVE, orphanRemoval = true) private Set<Recommendation> recommendations = new HashSet<>();
+	@OneToOne(mappedBy="recommended", cascade = CascadeType.REMOVE, orphanRemoval = true) private Recommendation recommendation;
 
 	// ---- Constructors ----
 	public Client() {
@@ -111,8 +112,35 @@ public class Client extends BaseEntity {
 
 	public Address getAddress() {
 		return address;
-	} 
-	
+	}
+
+	// ---- Setters (optional, controlled) ----
+
+	public void setNif(Nif nif) {
+		ArgumentChecks.isNotNull(nif);
+		this.nif = nif;
+	}
+
+	public void setFullName(FullName fullName) {
+		ArgumentChecks.isNotNull(fullName);
+		this.fullName = fullName;
+	}
+
+	public void setEmail(Email email) {
+		ArgumentChecks.isNotNull(email);
+		this.email = email;
+	}
+
+	public void setPhone(PhoneNumber phone) {
+		ArgumentChecks.isNotNull(phone);
+		this.phone = phone;
+	}
+
+	public void setAddress(Address address) {
+		ArgumentChecks.isNotNull(address);
+		this.address = address;
+	}
+
 	public Set<Vehicle> getVehicles() {
 		return new HashSet<>(vehicles); // Copyconstructor to avoid exposing the internal set
 	}

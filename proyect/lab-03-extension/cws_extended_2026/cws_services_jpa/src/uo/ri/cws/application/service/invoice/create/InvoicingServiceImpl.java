@@ -8,6 +8,9 @@ import java.util.Optional;
 import uo.ri.conf.Factories;
 import uo.ri.cws.application.service.invoice.InvoicingService;
 import uo.ri.cws.application.service.invoice.create.commands.CreateInvoiceFor;
+import uo.ri.cws.application.service.invoice.findbynumber.commands.FindInvoiceByNumber;
+import uo.ri.cws.application.service.invoice.findnotinvoicedworkorders.commands.FindNotInvoicedWorkOrdersByClientNif;
+import uo.ri.cws.application.service.invoice.findpaymeansbyclientnif.commands.FindPayMeansByClientNif;
 import uo.ri.cws.application.service.invoice.settle.commands.SettleInvoice;
 import uo.ri.cws.application.util.command.CommandExecutor;
 import uo.ri.util.exception.BusinessException;
@@ -28,7 +31,7 @@ public class InvoicingServiceImpl implements InvoicingService {
 
 	@Override
 	public List<InvoicingWorkOrderDto> findNotInvoicedWorkOrdersByClientNif(String nif) throws BusinessException {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return executor.execute(new FindNotInvoicedWorkOrdersByClientNif(nif));
 	}
 
 	@Override
@@ -38,12 +41,12 @@ public class InvoicingServiceImpl implements InvoicingService {
 
 	@Override
 	public Optional<InvoiceDto> findInvoiceByNumber(Long number) throws BusinessException {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return executor.execute(new FindInvoiceByNumber(number));
 	}
 
 	@Override
 	public List<PaymentMeanDto> findPayMeansByClientNif(String nif) throws BusinessException {
-		throw new UnsupportedOperationException("Not yet implemented");
+		return executor.execute(new FindPayMeansByClientNif(nif));
 	}
 
 	@Override

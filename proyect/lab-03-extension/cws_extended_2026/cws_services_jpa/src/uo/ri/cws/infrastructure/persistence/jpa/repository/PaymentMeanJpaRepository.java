@@ -12,6 +12,7 @@ import uo.ri.cws.domain.types.CreditCardNumber;
 import uo.ri.cws.domain.types.Nif;
 import uo.ri.cws.domain.types.VoucherCode;
 import uo.ri.cws.infrastructure.persistence.jpa.util.BaseJpaRepository;
+import uo.ri.cws.infrastructure.persistence.jpa.util.Jpa;
 
 public class PaymentMeanJpaRepository
 	extends BaseJpaRepository<PaymentMean>
@@ -19,26 +20,38 @@ public class PaymentMeanJpaRepository
 
 	@Override
 	public List<PaymentMean> findPaymentMeansByClientNif(Nif nif) {
-		// TODO Auto-generated method stub
-		return null;
+		return Jpa.getManager()
+			.createNamedQuery("PaymentMean.findByNif", PaymentMean.class)
+			.setParameter(1, nif)
+			.getResultList();
 	}
 
 	@Override
 	public List<Voucher> findVouchersByClientNif(Nif nif) {
-		// TODO Auto-generated method stub
-		return null;
+		return Jpa.getManager()
+			.createNamedQuery("Voucher.findByClientNif", Voucher.class)
+			.setParameter(1, nif)
+			.getResultList();
 	}
 
 	@Override
 	public Optional<Voucher> findVoucherByCode(VoucherCode code) {
-		// TODO Auto-generated method stub
-		return Optional.empty();
+		return Jpa.getManager()
+			.createNamedQuery("Voucher.findByCode", Voucher.class)
+			.setParameter(1, code)
+			.getResultList()
+			.stream()
+			.findFirst();
 	}
 
 	@Override
 	public Optional<CreditCard> findCreditCardByNumber(CreditCardNumber number) {
-		// TODO Auto-generated method stub
-		return Optional.empty();
+		return Jpa.getManager()
+			.createNamedQuery("CreditCard.findByNumber", CreditCard.class)
+			.setParameter(1, number)
+			.getResultList()
+			.stream()
+			.findFirst();
 	}
 
 	@Override

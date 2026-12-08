@@ -12,7 +12,26 @@
 			where c.nif = ?1
 		</query>
 	</named-query>
-	
+
+	<named-query name="Client.findRecommendedBy">
+		<query>
+			select r.recommended
+			from Recommendation r
+			where r.recommender.nif = ?1
+		</query>
+	</named-query>
+
+	<named-query name="Client.countPaidInvoices">
+		<query>
+			<![CDATA[
+			select count(ch)
+			from Charge ch
+			where ch.paymentMean.client.id = ?1
+				and ch.invoice.state = uo.ri.cws.domain.Invoice.InvoiceState.PAID
+			]]>
+		</query>
+	</named-query>
+
 	<!-- Invoice queries -->
 	<named-query name="Invoice.findByNumber">
 		<query>select f from Invoice f where f.number = ?1</query>
@@ -66,9 +85,35 @@
 		</query>
 	</named-query>
 
+	<named-query name="PaymentMean.countCharges">
+		<query>
+			select count(c)
+			from Charge c
+			where c.paymentMean.id = ?1
+		</query>
+	</named-query>
+
+	<!-- CreditCard queries -->
+	<named-query name="CreditCard.findByNumber">
+		<query>select cc from CreditCard cc where cc.number = ?1</query>
+	</named-query>
+
 	<!-- Vehicle queries -->
 	<named-query name="Vehicle.findByPlate">
 		<query>select v from Vehicle v where v.licensePlate = ?1</query>
+	</named-query>
+
+	<!-- Voucher queries -->
+	<named-query name="Voucher.findByClientNif">
+		<query>select v from Voucher v where v.client.nif = ?1</query>
+	</named-query>
+
+	<named-query name="Voucher.findAll">
+		<query>select v from Voucher v</query>
+	</named-query>
+
+	<named-query name="Voucher.findByCode">
+		<query>select v from Voucher v where v.code = ?1</query>
 	</named-query>
 
 	<!-- WorkOrder queries -->

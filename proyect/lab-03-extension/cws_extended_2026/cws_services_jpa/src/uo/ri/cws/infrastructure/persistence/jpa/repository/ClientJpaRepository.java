@@ -6,43 +6,29 @@ import java.util.Optional;
 import uo.ri.cws.application.repository.ClientRepository;
 import uo.ri.cws.domain.Client;
 import uo.ri.cws.domain.types.Nif;
+import uo.ri.cws.infrastructure.persistence.jpa.util.BaseJpaRepository;
+import uo.ri.cws.infrastructure.persistence.jpa.util.Jpa;
 
-public class ClientJpaRepository implements ClientRepository {
-
-	@Override
-	public void add(Client t) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void remove(Client t) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public Optional<Client> findById(String id) {
-		// TODO Auto-generated method stub
-		return Optional.empty();
-	}
-
-	@Override
-	public List<Client> findAll() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+public class ClientJpaRepository
+	extends BaseJpaRepository<Client>
+	implements ClientRepository {
 
 	@Override
 	public Optional<Client> findByNif(Nif nif) {
-		// TODO Auto-generated method stub
-		return Optional.empty();
+		return Jpa.getManager()
+			.createNamedQuery("Client.findByNif", Client.class)
+			.setParameter(1, nif)
+			.getResultList()
+			.stream()
+			.findFirst();
 	}
 
 	@Override
 	public List<Client> findRecommendedBy(Nif recommenderNif) {
-		// TODO Auto-generated method stub
-		return null;
+		return Jpa.getManager()
+			.createNamedQuery("Client.findRecommendedBy", Client.class)
+			.setParameter(1, recommenderNif)
+			.getResultList();
 	}
 
 	@Override

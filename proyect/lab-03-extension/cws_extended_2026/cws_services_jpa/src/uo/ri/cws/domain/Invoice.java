@@ -12,6 +12,8 @@ import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import uo.ri.cws.domain.base.BaseEntity;
@@ -34,6 +36,7 @@ public class Invoice extends BaseEntity {
 	@Column(unique = true)
 	private long number;
 	private LocalDate date;
+	@Enumerated(EnumType.STRING)
 	private InvoiceState state = InvoiceState.ISSUED;
 	private boolean usedForVoucher;
 
@@ -151,6 +154,7 @@ public class Invoice extends BaseEntity {
 
 		Associations.Bills.link(this, workOrder);
 		workOrder.invoice();
+		computeAmount();
 	}
 
 	/**
@@ -165,6 +169,7 @@ public class Invoice extends BaseEntity {
 
 		Associations.Bills.unlink(workOrder);
 		workOrder.uninvoice();
+		computeAmount();
 	}
 
 	public boolean isSettled() {
@@ -219,11 +224,9 @@ public class Invoice extends BaseEntity {
 
 	// ---- Calculation ----
 	private void computeAmount() {
-		// 1. Sum all work order totals = subtotal
-		// 2. Determine VAT rate based on invoice date
-		// 3. Compute VAT amount
-		// 4. Compute total amount (subtotal + VAT) rounded to cents
-		throw new UnsupportedOperationException("Not implemented yet");
+		subtotal = getSubtotal();
+		vatAmount = getVatAmount();
+		total = getTotal();
 	}
 
 	private Percentage getApplicableVatRate() {
@@ -258,6 +261,9 @@ public class Invoice extends BaseEntity {
 	}
 
 	public Percentage getVatRate() {
+		if (vatRate == null) {
+			vatRate = getApplicableVatRate();
+		}
 		return vatRate;
 
 	}
