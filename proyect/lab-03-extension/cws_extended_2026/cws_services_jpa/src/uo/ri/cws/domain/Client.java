@@ -42,7 +42,7 @@ public class Client extends BaseEntity {
 	@OneToOne(mappedBy="recommended", cascade = CascadeType.REMOVE, orphanRemoval = true) private Recommendation recommendation;
 
 	// ---- Constructors ----
-	public Client() {
+	protected Client() {
 	}
 	
 	public Client(Nif nif) {

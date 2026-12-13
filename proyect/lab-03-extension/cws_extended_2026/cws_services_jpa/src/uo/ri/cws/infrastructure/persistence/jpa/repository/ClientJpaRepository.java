@@ -33,14 +33,18 @@ public class ClientJpaRepository
 
 	@Override
 	public List<Client> findWithWorkOrdersUnusedForVoucher(int minimumWorkOrders) {
-		// TODO Auto-generated method stub
-		return null;
+		return Jpa.getManager()
+			.createNamedQuery("Client.findWithWorkOrdersUnusedForVoucher", Client.class)
+			.setParameter(1, (long) minimumWorkOrders)
+			.getResultList();
 	}
 
 	@Override
 	public List<Client> findWithRecommendationsUnusedForVoucher(int minimumRecommendations) {
-		// TODO Auto-generated method stub
-		return null;
+		return Jpa.getManager()
+			.createNamedQuery("Client.findWithRecommendationsUnusedForVoucher", Client.class)
+			.setParameter(1, (long) minimumRecommendations)
+			.getResultList();
 	}
 
 }

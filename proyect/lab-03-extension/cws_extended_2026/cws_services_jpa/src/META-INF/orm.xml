@@ -32,6 +32,39 @@
 		</query>
 	</named-query>
 
+	<named-query name="Client.findWithWorkOrdersUnusedForVoucher">
+		<query>
+			<![CDATA[
+			select w.vehicle.client
+			from WorkOrder w
+			where w.invoice is not null
+				and w.invoice.state = uo.ri.cws.domain.Invoice.InvoiceState.PAID
+				and w.usedForVoucher = false
+			group by w.vehicle.client
+			having count(w) >= ?1
+			]]>
+		</query>
+	</named-query>
+
+	<named-query name="Client.findWithRecommendationsUnusedForVoucher">
+		<query>
+			<![CDATA[
+			select r.recommender
+			from Recommendation r
+			where r.usedForVoucher = false
+				and exists (
+					select wo
+					from WorkOrder wo
+					where wo.vehicle.client = r.recommended
+						and wo.invoice is not null
+						and wo.invoice.state = uo.ri.cws.domain.Invoice.InvoiceState.PAID
+				)
+			group by r.recommender
+			having count(r) >= ?1
+			]]>
+		</query>
+	</named-query>
+
 	<!-- Invoice queries -->
 	<named-query name="Invoice.findByNumber">
 		<query>select f from Invoice f where f.number = ?1</query>
@@ -93,6 +126,19 @@
 		</query>
 	</named-query>
 
+	<named-query name="PaymentMean.getSummary">
+		<query>
+			<![CDATA[
+			select c.nif.nif, c.fullName.name, c.fullName.surname,
+				count(v), sum(v.availableAmount.amount), sum(v.accumulated.amount)
+			from Voucher v
+				join v.client c
+			group by c.nif.nif, c.fullName.name, c.fullName.surname
+			order by sum(v.availableAmount.amount) desc
+			]]>
+		</query>
+	</named-query>
+
 	<!-- CreditCard queries -->
 	<named-query name="CreditCard.findByNumber">
 		<query>select cc from CreditCard cc where cc.number = ?1</query>
@@ -106,10 +152,6 @@
 	<!-- Voucher queries -->
 	<named-query name="Voucher.findByClientNif">
 		<query>select v from Voucher v where v.client.nif = ?1</query>
-	</named-query>
-
-	<named-query name="Voucher.findAll">
-		<query>select v from Voucher v</query>
 	</named-query>
 
 	<named-query name="Voucher.findByCode">

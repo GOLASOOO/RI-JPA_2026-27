@@ -1,5 +1,6 @@
-package uo.ri.cws.application.query;
+package uo.ri.cws.infrastructure.persistence.jpa.query;
 
+import uo.ri.cws.application.query.MechanicQueries;
 import uo.ri.cws.infrastructure.persistence.jpa.util.Jpa;
 
 public class MechanicJpaQueries implements MechanicQueries {

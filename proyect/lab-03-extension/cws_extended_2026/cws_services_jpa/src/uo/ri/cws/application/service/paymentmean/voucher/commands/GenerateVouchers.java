@@ -24,19 +24,24 @@ public class GenerateVouchers implements Command<int[]> {
 	private InvoiceRepository invoiceRepo = Factories.repository.forInvoice();
 	private PaymentMeanRepository paymentMeanRepo = Factories.repository.forPaymentMean();
 
+	private static final int MINIMUM_WORK_ORDERS = 3;
+	private static final int MINIMUM_RECOMMENDATIONS = 3;
+
 	@Override
 	public int[] execute() {
 		int workOrderVouchers = 0;
 		int recommendationVouchers = 0;
 		int invoiceVouchers = 0;
 
-		for (Client client : clientRepo.findAll()) {
-			while (client.getWorkOrdersAvailableForVoucher20().size() >= 3) {
+		for (Client client : clientRepo.findWithWorkOrdersUnusedForVoucher(MINIMUM_WORK_ORDERS)) {
+			while (client.getWorkOrdersAvailableForVoucher20().size() >= MINIMUM_WORK_ORDERS) {
 				client.markThreeWorkOrdersAsUsedForVoucher20();
 				createVoucherFor(client, "Por tres órdenes de trabajo", VOUCHER_FOR_WORKORDERS);
 				workOrderVouchers++;
 			}
+		}
 
+		for (Client client : clientRepo.findWithRecommendationsUnusedForVoucher(MINIMUM_RECOMMENDATIONS)) {
 			while (client.isEligibleForVoucher25()) {
 				client.markThreeRecommendationsAsUsedForVoucher25();
 				createVoucherFor(client, "Por recomendación", VOUCHER_FOR_RECOMMENDATIONS);

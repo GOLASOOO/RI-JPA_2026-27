@@ -24,7 +24,7 @@ public class Mechanic extends BaseEntity {
 	// Accidental attributes
 	@OneToMany(mappedBy="mechanic") private Set<WorkOrder> assigned = new HashSet<>();
 	
-	public Mechanic() {
+	protected Mechanic() {
 		// For JPA
 	}
 	
